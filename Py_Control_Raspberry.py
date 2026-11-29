@@ -11,11 +11,6 @@ def connectSocket():
     receptor.settimeout(1)
     print("Socket established")
 
-def connectArduino():
-    active_port = "/dev/ttyACM0"
-    ser = serial.Serial(active_port, 9600, timeout = 1)
-    print ("connected to port \"/dev/ttyACM0\"")
-
 def readInputs():
     data, address = receptor.recvfrom(2048)
     json_message = data.decode("utf-8")
@@ -36,8 +31,11 @@ def check_port(port):
         return False
             
 connectSocket()
-connectArduino()
 try:
+    active_port = "/dev/ttyACM0"
+    ser = serial.Serial(active_port, 9600, timeout = 1)
+    print ("connected to port \"/dev/ttyACM0\"")
+
     while True:
         try:
             inputs = readInputs()
@@ -62,8 +60,6 @@ try:
 
         # json_inputs to utf-8 called utf-8_bytes
         utf8_bytes = json_inputs.encode("utf-8")
-
-        ser = serial.Serial(active_port, 9600, timeout = 1)
 
         # write utf-8_bytes to ser (connected arduino)
         ser.write(utf8_bytes)
