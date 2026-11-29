@@ -6,7 +6,7 @@ void setup() {
 
 void loop() {
   if (Serial.available() > 0) {
-    String data = Serial.readStringUntil('\n');
+    String data = Serial.readString();
 
     //char& inputs = jsonBuffer.parseObject(data);
     //if (!inputs.success()) Serial.println("parseObject() failed");
