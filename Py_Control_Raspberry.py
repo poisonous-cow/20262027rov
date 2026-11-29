@@ -61,7 +61,7 @@ try:
         
         now = datetime.datetime.now()
         # inputs to json callsed json_inputs
-        json_inputs = str(now)#json.dumps(inputs)
+        json_inputs = now #json.dumps(inputs)
 
         # json_inputs to utf-8 called utf-8_bytes
         utf8_bytes = json_inputs.encode("utf-8")
