@@ -3,6 +3,7 @@ import json
 from tabnanny import check
 import serial
 import time
+import datetime
 
 def connectSocket():
     global receptor
@@ -57,9 +58,10 @@ try:
             }
         
         print(inputs)
-
+        
+        now = datetime.datetime.now()
         # inputs to json callsed json_inputs
-        json_inputs = "hi"#json.dumps(inputs)
+        json_inputs = str(now)#json.dumps(inputs)
 
         # json_inputs to utf-8 called utf-8_bytes
         utf8_bytes = json_inputs.encode("utf-8")
