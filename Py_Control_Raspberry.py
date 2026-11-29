@@ -11,6 +11,11 @@ def connectSocket():
     receptor.settimeout(1)
     print("Socket established")
 
+    active_port = "/dev/ttyACM0"
+    ser = serial.Serial(active_port, 9600, timeout = 1)
+    print ("connected to port \"/dev/ttyACM0\"")
+
+
 def readInputs():
     data, address = receptor.recvfrom(2048)
     json_message = data.decode("utf-8")
@@ -50,9 +55,6 @@ try:
                 "right_button": 0
             }
         
-        active_port = "/dev/ttyACM0"
-        ser = serial.Serial(active_port, 9600, timeout = 1)
-        print ("connected to port \"/dev/ttyACM0\"")
         
         # inputs to json callsed json_inputs
         json_inputs = json.dumps(inputs)
