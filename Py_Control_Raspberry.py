@@ -39,6 +39,7 @@ try:
 
     while True:
         try:
+            print("receiving data")
             inputs = readInputs()
         except socket.timeout:
             print("Stopped receiving data")
@@ -55,7 +56,7 @@ try:
                 "right_button": 0
             }
         
-        print (inputs)
+        print(inputs)
 
         # inputs to json callsed json_inputs
         json_inputs = "hi"#json.dumps(inputs)
