@@ -57,7 +57,7 @@ try:
         
         
         # inputs to json callsed json_inputs
-        json_inputs = json.dumps(inputs)
+        json_inputs = "hi"#json.dumps(inputs)
 
         # json_inputs to utf-8 called utf-8_bytes
         utf8_bytes = json_inputs.encode("utf-8")
