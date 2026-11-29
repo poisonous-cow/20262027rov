@@ -56,6 +56,7 @@ def collectInputs():
         "left_button": lb,
         "right_button": rb
     }
+
     return input_dictionary
 
 def sendInputs(m):

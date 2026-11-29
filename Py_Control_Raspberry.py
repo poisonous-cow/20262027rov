@@ -33,7 +33,8 @@ def check_port(port):
 connectSocket()
 try:
     active_port = "/dev/ttyACM0"
-    ser = serial.Serial(active_port, 9600, timeout = 1)
+    ser = serial.Serial(active_port, 9600, timeout = 10)
+    ser.reset_input_buffer()
     print ("connected to port \"/dev/ttyACM0\"")
 
     while True:
@@ -67,7 +68,7 @@ try:
         # receive from arduino
         line = ser.readline().decode('utf-8').rstrip()
         print(line)
-        time.sleep(0.5)
+        #time.sleep(0.5)
 
         print(inputs)
 
