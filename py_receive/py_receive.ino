@@ -22,7 +22,7 @@ void loop() {
     int a_button = jsonBuffer["a_button"];
 
     if (a_button == 1) {
-      digitalWrite(13, HIGH);Until('\n')
+      digitalWrite(13, HIGH);
     } else {
       digitalWrite(13, LOW);
     }
