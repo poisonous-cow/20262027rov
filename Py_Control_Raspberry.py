@@ -34,7 +34,7 @@ def check_port(port):
 connectSocket()
 try:
     active_port = "/dev/ttyACM0"
-    ser = serial.Serial(active_port, 9600, timeout = 1)
+    ser = serial.Serial(active_port, 115200, timeout = 1)
     ser.reset_input_buffer()
     print ("connected to port \"/dev/ttyACM0\"")
 
