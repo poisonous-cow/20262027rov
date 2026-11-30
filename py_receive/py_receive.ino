@@ -9,9 +9,8 @@ void setup() {
 
 void loop() {
   if (Serial.available() > 0) {
-    StaticJsonDocument<512> jsonBuffer;
-
     String data = Serial.readStringUntil('\n');
+    StaticJsonDocument<512> jsonBuffer;
 
     // deserialize
     DeserializationError error = deserializeJson(jsonBuffer, data);
@@ -26,14 +25,8 @@ void loop() {
     } else {
       digitalWrite(13, LOW);
     }
-    //char& inputs = jsonBuffer.parseObject(data);
-    //if (!inputs.success()) Serial.println("parseObject() failed");
 
-    //Serial.println("JSON print: ");
-    //float left_x = inputs["left_x"];
-    //Serial.println(left_x);
-
-    //Serial.println(data);
+    Serial.println(a_button);
   }
 }
 
