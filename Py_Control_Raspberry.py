@@ -25,7 +25,7 @@ def finishProgram():
 def check_port(port):
     try:
         #try to connect to port (if so, return true)
-        with serial.Serial(port, 9600, timeout=1, exclusive=True):
+        with serial.Serial(port, 115200, timeout=1, exclusive=True):
             return True
     except serial.SerialException:
         #if port doesn't connect, return false
@@ -34,7 +34,7 @@ def check_port(port):
 connectSocket()
 try:
     active_port = "/dev/ttyACM0"
-    ser = serial.Serial(active_port, 115200, timeout = 1)
+    ser = serial.Serial(active_port, 115200, timeout=1)
     ser.reset_input_buffer()
     print ("connected to port \"/dev/ttyACM0\"")
 
