@@ -62,14 +62,15 @@ try:
         json_inputs = json.dumps(inputs)
 
         # json_inputs to utf-8 called utf-8_bytes
-        utf8_bytes = json_inputs.encode("utf-8")
+        utf8_bytes = json_inputs.encode("ascii")
 
         # write utf-8_bytes to ser (connected arduino)
         ser.write(utf8_bytes)
+        ser.flush()
 
         # receive from arduino
-        line = ser.readline().decode('utf-8').rstrip()
-        print(line)
+        #line = ser.readline().decode('utf-8').rstrip()
+        #print(line)
         #time.sleep(0.5)
 
 except KeyboardInterrupt:
